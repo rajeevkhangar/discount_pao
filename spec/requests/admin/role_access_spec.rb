@@ -80,7 +80,9 @@ RSpec.describe "Admin role-based access", type: :request do
     end
 
     it "can manage withdrawals" do
-      withdrawal = create(:withdrawal)
+      user = create(:user)
+      user.wallet.update!(balance: 500)
+      withdrawal = create(:withdrawal, user: user, amount: 300)
       get admin_withdrawals_path
       expect(response).to have_http_status(:ok)
 

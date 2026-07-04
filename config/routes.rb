@@ -18,7 +18,8 @@ Rails.application.routes.draw do
     resources :referrals, only: %i[index show]
     resources :support_tickets
 
-    resource :settings, only: %i[index update]
+    get "settings", to: "settings#index"
+    patch "settings", to: "settings#update"
     get "commissions", to: "commissions#index"
     patch "commissions", to: "commissions#update"
 

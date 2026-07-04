@@ -21,7 +21,9 @@ module Admin
         clicks_today: scope_clicks.where("clicked_at >= ?", Time.current.beginning_of_day).count
       }
       @recent_users = User.order(created_at: :desc).limit(5) if can_access_module?(:users)
+      @recent_users ||= []
       @pending_withdrawals = Withdrawal.pending.recent.limit(5) if can_access_module?(:withdrawals)
+      @pending_withdrawals ||= []
       @pending_cashbacks = policy_scope(CashbackTransaction).pending.recent.includes(:user, :store).limit(5)
       @top_stores = scope_stores.active.order(cashback_rate: :desc).limit(5)
     end
