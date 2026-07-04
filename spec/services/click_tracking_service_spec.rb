@@ -7,10 +7,12 @@ RSpec.describe ClickTrackingService do
   let(:store) { create(:store) }
 
   describe ".track!" do
-    it "creates a click with affiliate url" do
+    it "creates a click with tracking code and redirect path" do
       click = described_class.track!(user: user, store: store)
       expect(click).to be_persisted
-      expect(click.affiliate_url).to include(user.id.to_s)
+      expect(click.tracking_code).to be_present
+      expect(click.destination_url).to be_present
+      expect(click.redirect_path).to eq("/out/#{click.tracking_code}")
       expect(click.clicked_at).to be_present
     end
 

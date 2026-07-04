@@ -1,0 +1,24 @@
+<% content_for :title, "Affiliate Networks" %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="page-title mb-0">Affiliate Networks</h1>
+  <%= link_to "Add Network", new_admin_affiliate_network_path, class: "btn btn-dp" %>
+</div>
+<div class="card table-card">
+  <table class="table table-hover mb-0">
+    <thead class="table-light"><tr><th>Name</th><th>Type</th><th>Affiliate ID</th><th>Tracking Param</th><th>Stores</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% @networks.each do |n| %>
+        <tr>
+          <td><strong><%= n.name %></strong></td>
+          <td><span class="badge bg-secondary"><%= n.network_type %></span></td>
+          <td><code><%= n.affiliate_id %></code></td>
+          <td><%= n.tracking_param %></td>
+          <td><%= n.stores.count %></td>
+          <td><%= n.active? ? "Active" : "Inactive" %></td>
+          <td><%= link_to "Edit", edit_admin_affiliate_network_path(n), class: "btn btn-sm btn-outline-primary" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<div class="mt-3"><%= paginate @networks %></div>

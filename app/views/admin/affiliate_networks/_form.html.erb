@@ -1,0 +1,21 @@
+<div class="card table-card p-4" style="max-width: 720px;">
+  <%= form_with model: [:admin, network], local: true do |f| %>
+    <% if network.errors.any? %>
+      <div class="alert alert-danger"><%= network.errors.full_messages.join(", ") %></div>
+    <% end %>
+    <div class="row g-3">
+      <div class="col-md-8"><%= f.label :name, class: "form-label" %><%= f.text_field :name, class: "form-control", required: true %></div>
+      <div class="col-md-4"><%= f.label :network_type, class: "form-label" %><%= f.select :network_type, AffiliateNetwork.network_types.keys, {}, class: "form-select" %></div>
+      <div class="col-md-6"><%= f.label :affiliate_id, "Affiliate / Associate ID", class: "form-label" %><%= f.text_field :affiliate_id, class: "form-control", placeholder: "Flipkart affid or Amazon tag" %></div>
+      <div class="col-md-6"><%= f.label :tracking_param, class: "form-label" %><%= f.text_field :tracking_param, class: "form-control", placeholder: "affExtParam1" %></div>
+      <div class="col-12"><%= f.label :url_template, "URL Template (generic networks)", class: "form-label" %><%= f.text_field :url_template, class: "form-control", placeholder: "https://store.com?sub_id={tracking_code}" %></div>
+      <div class="col-12"><%= f.label :postback_secret, class: "form-label" %><%= f.text_field :postback_secret, class: "form-control", placeholder: "Secret for postback verification" %></div>
+      <div class="col-12"><%= f.label :description, class: "form-label" %><%= f.text_area :description, class: "form-control", rows: 2 %></div>
+      <div class="col-12"><div class="form-check"><%= f.check_box :active, class: "form-check-input" %><%= f.label :active, class: "form-check-label" %></div></div>
+    </div>
+    <div class="mt-4">
+      <%= f.submit class: "btn btn-dp" %>
+      <%= link_to "Cancel", admin_affiliate_networks_path, class: "btn btn-outline-secondary ms-2" %>
+    </div>
+  <% end %>
+</div>

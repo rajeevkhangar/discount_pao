@@ -11,8 +11,9 @@
       <div class="col-md-4"><%= f.label :category_id, class: "form-label" %><%= f.collection_select :category_id, @categories, :id, :name, {}, class: "form-select" %></div>
       <div class="col-12"><%= f.label :description, class: "form-label" %><%= f.text_area :description, class: "form-control", rows: 2 %></div>
       <div class="col-md-6"><%= f.label :website_url, class: "form-label" %><%= f.url_field :website_url, class: "form-control" %></div>
+      <div class="col-md-6"><%= f.label :affiliate_network_id, "Affiliate Network", class: "form-label" %><%= f.collection_select :affiliate_network_id, (@affiliate_networks || []), :id, :name, { include_blank: "Auto-detect from URL" }, class: "form-select" %></div>
       <div class="col-md-6"><%= f.label :cashback_rate, "Cashback %", class: "form-label" %><%= f.number_field :cashback_rate, class: "form-control", step: 0.1, min: 0 %></div>
-      <div class="col-12"><%= f.label :affiliate_url_template, class: "form-label" %><%= f.text_field :affiliate_url_template, class: "form-control", placeholder: "https://store.com?uid={user_id}&cid={click_id}" %></div>
+      <div class="col-12"><%= f.label :affiliate_url_template, "Custom URL Template (optional override)", class: "form-label" %><%= f.text_field :affiliate_url_template, class: "form-control", placeholder: "https://store.com?sub_id={tracking_code}&affid={affiliate_id}" %></div>
       <div class="col-md-4"><%= f.label :position, class: "form-label" %><%= f.number_field :position, class: "form-control" %></div>
       <div class="col-md-4 d-flex align-items-end"><div class="form-check"><%= f.check_box :active, class: "form-check-input" %><%= f.label :active, class: "form-check-label" %></div></div>
       <div class="col-md-4 d-flex align-items-end"><div class="form-check"><%= f.check_box :featured, class: "form-check-input" %><%= f.label :featured, class: "form-check-label" %></div></div>

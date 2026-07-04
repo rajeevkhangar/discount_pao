@@ -11,6 +11,8 @@ RSpec.describe "Api::V1::Clicks", type: :request do
       post "/api/v1/clicks", params: { store_id: store.id }, headers: auth_headers(user)
       expect(response).to have_http_status(:created)
       expect(json_response["affiliate_url"]).to be_present
+      expect(json_response["tracking_code"]).to be_present
+      expect(json_response["redirect_url"]).to start_with("/out/")
     end
 
     it "requires authentication" do

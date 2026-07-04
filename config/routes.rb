@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
+  get "out/:tracking_code", to: "out#show", as: :affiliate_out
 
   namespace :admin do
     get "login", to: "sessions#new"
@@ -36,6 +37,14 @@ Rails.application.routes.draw do
         post :reject
       end
     end
+
+    resources :affiliate_networks
+    resources :affiliate_conversions, only: %i[index show] do
+      member do
+        post :confirm
+        post :reject
+      end
+    end
   end
 
   namespace :api do
@@ -64,6 +73,11 @@ Rails.application.routes.draw do
       resource :referrals, only: [:show]
       resources :cashback_transactions, only: [:index, :show]
       resources :withdrawals, only: [:index, :show, :create]
+
+      resources :affiliate_networks, only: [:index]
+      namespace :affiliate do
+        post "postback/:network_slug", to: "postbacks#create"
+      end
     end
   end
 end

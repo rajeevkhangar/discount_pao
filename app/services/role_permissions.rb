@@ -15,7 +15,9 @@ module RolePermissions
     referrals: { admin: %i[read], employee: %i[read] },
     support_tickets: { admin: %i[create read update destroy], employee: %i[read update] },
     app_settings: { admin: %i[read update] },
-    commissions: { admin: %i[read update], employee: %i[read] }
+    commissions: { admin: %i[read update], employee: %i[read] },
+    affiliate_networks: { admin: %i[create read update destroy], employee: %i[read] },
+    affiliate_conversions: { admin: %i[read update confirm reject], employee: %i[read update confirm reject] }
   }.freeze
 
   def self.can?(user, module_key, action)

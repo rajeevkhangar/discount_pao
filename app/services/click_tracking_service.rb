@@ -1,20 +1,35 @@
 # frozen_string_literal: true
 
 class ClickTrackingService
-  def self.track!(user:, store:, offer: nil, request: nil)
-    affiliate_url = store.generate_affiliate_url(user_id: user.id)
+  def self.track!(user:, store:, offer: nil, request: nil, destination_path: nil)
+    network = store.resolved_affiliate_network
+    tracking_code = nil
 
-    click = Click.create!(
+    click = Click.new(
       user: user,
       store: store,
       offer: offer,
+      affiliate_network: network,
       ip_address: request&.remote_ip,
       user_agent: request&.user_agent,
-      affiliate_url: affiliate_url,
-      clicked_at: Time.current
+      clicked_at: Time.current,
+      status: :created,
+      affiliate_url: store.website_url.to_s
     )
+    click.save!
 
-    click.update!(affiliate_url: store.generate_affiliate_url(user_id: user.id, click_id: click.id))
+    destination_url = if network
+                        network.build_destination_url(
+                          store: store,
+                          tracking_code: click.tracking_code,
+                          user_id: user.id,
+                          destination_path: destination_path
+                        )
+                      else
+                        store.generate_affiliate_url(user_id: user.id, tracking_code: click.tracking_code)
+                      end
+
+    click.update!(affiliate_url: destination_url, destination_url: destination_url)
     click
   end
 end

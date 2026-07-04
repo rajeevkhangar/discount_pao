@@ -61,6 +61,16 @@
         <i class="bi bi-headset"></i> Support Tickets
       <% end %>
     <% end %>
+    <% if can_access_module?(:affiliate_networks) %>
+      <%= link_to admin_affiliate_networks_path, class: "nav-link #{'active' if controller_name == 'affiliate_networks'}" do %>
+        <i class="bi bi-link-45deg"></i> Affiliate Networks
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:affiliate_conversions) %>
+      <%= link_to admin_affiliate_conversions_path, class: "nav-link #{'active' if controller_name == 'affiliate_conversions'}" do %>
+        <i class="bi bi-arrow-left-right"></i> Affiliate Postbacks
+      <% end %>
+    <% end %>
     <% if can_access_module?(:commissions) %>
       <%= link_to admin_commissions_path, class: "nav-link #{'active' if controller_name == 'commissions'}" do %>
         <i class="bi bi-percent"></i> Commissions

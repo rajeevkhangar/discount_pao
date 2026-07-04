@@ -10,9 +10,51 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_04_120001) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_04_130001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "affiliate_conversions", force: :cascade do |t|
+    t.bigint "affiliate_network_id", null: false
+    t.bigint "cashback_transaction_id"
+    t.bigint "click_id", null: false
+    t.decimal "commission_amount", precision: 12, scale: 2, default: "0.0"
+    t.datetime "created_at", null: false
+    t.string "external_order_id"
+    t.decimal "order_amount", precision: 12, scale: 2, default: "0.0", null: false
+    t.datetime "processed_at"
+    t.jsonb "raw_payload", default: {}
+    t.integer "status", default: 0, null: false
+    t.bigint "store_id", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["affiliate_network_id", "external_order_id"], name: "index_affiliate_conversions_on_network_and_order", unique: true
+    t.index ["affiliate_network_id"], name: "index_affiliate_conversions_on_affiliate_network_id"
+    t.index ["cashback_transaction_id"], name: "index_affiliate_conversions_on_cashback_transaction_id"
+    t.index ["click_id"], name: "index_affiliate_conversions_on_click_id"
+    t.index ["external_order_id"], name: "index_affiliate_conversions_on_external_order_id"
+    t.index ["status"], name: "index_affiliate_conversions_on_status"
+    t.index ["store_id"], name: "index_affiliate_conversions_on_store_id"
+    t.index ["user_id"], name: "index_affiliate_conversions_on_user_id"
+  end
+
+  create_table "affiliate_networks", force: :cascade do |t|
+    t.boolean "active", default: true, null: false
+    t.string "affiliate_id"
+    t.jsonb "config", default: {}
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "name", null: false
+    t.integer "network_type", default: 0, null: false
+    t.string "postback_secret"
+    t.string "slug", null: false
+    t.string "tracking_param", default: "sub_id"
+    t.datetime "updated_at", null: false
+    t.text "url_template"
+    t.index ["active"], name: "index_affiliate_networks_on_active"
+    t.index ["network_type"], name: "index_affiliate_networks_on_network_type"
+    t.index ["slug"], name: "index_affiliate_networks_on_slug", unique: true
+  end
 
   create_table "app_settings", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -71,18 +113,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_120001) do
   end
 
   create_table "clicks", force: :cascade do |t|
+    t.bigint "affiliate_network_id"
     t.string "affiliate_url", null: false
     t.datetime "clicked_at", null: false
+    t.datetime "converted_at"
     t.datetime "created_at", null: false
+    t.string "destination_url"
     t.string "ip_address"
     t.bigint "offer_id"
+    t.datetime "redirected_at"
+    t.integer "status", default: 0, null: false
     t.bigint "store_id", null: false
+    t.string "tracking_code"
     t.datetime "updated_at", null: false
     t.string "user_agent"
     t.bigint "user_id", null: false
+    t.index ["affiliate_network_id"], name: "index_clicks_on_affiliate_network_id"
     t.index ["clicked_at"], name: "index_clicks_on_clicked_at"
     t.index ["offer_id"], name: "index_clicks_on_offer_id"
+    t.index ["status"], name: "index_clicks_on_status"
     t.index ["store_id"], name: "index_clicks_on_store_id"
+    t.index ["tracking_code"], name: "index_clicks_on_tracking_code", unique: true
     t.index ["user_id"], name: "index_clicks_on_user_id"
   end
 
@@ -107,6 +158,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_120001) do
 
   create_table "stores", force: :cascade do |t|
     t.boolean "active", default: true, null: false
+    t.bigint "affiliate_network_id"
     t.string "affiliate_url_template"
     t.decimal "cashback_rate", precision: 5, scale: 2, default: "0.0"
     t.bigint "category_id", null: false
@@ -121,6 +173,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_120001) do
     t.bigint "vendor_id"
     t.string "website_url"
     t.index ["active"], name: "index_stores_on_active"
+    t.index ["affiliate_network_id"], name: "index_stores_on_affiliate_network_id"
     t.index ["category_id"], name: "index_stores_on_category_id"
     t.index ["featured"], name: "index_stores_on_featured"
     t.index ["slug"], name: "index_stores_on_slug", unique: true
@@ -207,13 +260,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_120001) do
     t.index ["user_id"], name: "index_withdrawals_on_user_id"
   end
 
+  add_foreign_key "affiliate_conversions", "affiliate_networks"
+  add_foreign_key "affiliate_conversions", "cashback_transactions"
+  add_foreign_key "affiliate_conversions", "clicks"
+  add_foreign_key "affiliate_conversions", "stores"
+  add_foreign_key "affiliate_conversions", "users"
   add_foreign_key "cashback_transactions", "clicks"
   add_foreign_key "cashback_transactions", "stores"
   add_foreign_key "cashback_transactions", "users"
+  add_foreign_key "clicks", "affiliate_networks"
   add_foreign_key "clicks", "offers"
   add_foreign_key "clicks", "stores"
   add_foreign_key "clicks", "users"
   add_foreign_key "offers", "stores"
+  add_foreign_key "stores", "affiliate_networks"
   add_foreign_key "stores", "categories"
   add_foreign_key "stores", "users", column: "vendor_id"
   add_foreign_key "support_tickets", "users"

@@ -156,6 +156,39 @@ BANNERS = [
     link: "/deals", pos: 4 }
 ].freeze
 
+AFFILIATE_NETWORKS = [
+  { name: "Flipkart Affiliate", slug: "flipkart", type: :flipkart, affiliate_id: "discountpao", tracking_param: "affExtParam1",
+    description: "Flipkart Affiliate program — affid + affExtParam1 tracking" },
+  { name: "Amazon Associates", slug: "amazon", type: :amazon, affiliate_id: "discountpao-21", tracking_param: "ascsubtag",
+    description: "Amazon Associates India — tag + ascsubtag tracking" },
+  { name: "Myntra Affiliate", slug: "myntra", type: :myntra, affiliate_id: "discountpao_myntra", tracking_param: "sub_id",
+    description: "Myntra affiliate tracking via UTM + sub_id" },
+  { name: "Generic Network", slug: "generic", type: :generic, affiliate_id: "dp_generic",
+    url_template: "https://{destination_url}?utm_source=discountpao&sub_id={tracking_code}",
+    description: "Fallback template for other stores" }
+].freeze
+
+STORE_NETWORK_MAP = {
+  "Flipkart" => "flipkart",
+  "Amazon" => "amazon",
+  "Myntra" => "myntra",
+  "Ajio" => "myntra"
+}.freeze
+
+puts "Seeding affiliate networks..."
+AFFILIATE_NETWORKS.each do |net|
+  AffiliateNetwork.find_or_create_by!(slug: net[:slug]) do |n|
+    n.name = net[:name]
+    n.network_type = net[:type]
+    n.affiliate_id = net[:affiliate_id]
+    n.tracking_param = net[:tracking_param] if net[:tracking_param]
+    n.url_template = net[:url_template] if net[:url_template]
+    n.postback_secret = "postback_secret_#{net[:slug]}"
+    n.description = net[:description]
+    n.active = true
+  end
+end
+
 puts "Seeding categories..."
 CATEGORIES.each do |cat|
   Category.find_or_create_by!(name: cat[:name]) do |c|
@@ -189,6 +222,11 @@ STORE_CATALOG.each do |category_name, stores|
       featured: store_data[:featured] || false,
       description: store_data[:desc]
     )
+
+    network_slug = STORE_NETWORK_MAP[store_data[:name]]
+    if network_slug
+      store.update!(affiliate_network: AffiliateNetwork.find_by!(slug: network_slug))
+    end
 
     Offer.find_or_create_by!(store: store, title: "Upto #{store_data[:rate]}% Cashback") do |o|
       o.description = "Earn upto #{store_data[:rate]}% cashback on every #{store.name} order"

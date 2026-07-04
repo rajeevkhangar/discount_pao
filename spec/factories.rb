@@ -74,13 +74,41 @@ FactoryBot.define do
     featured { false }
   end
 
+  factory :affiliate_network do
+    sequence(:name) { |n| "Network #{n}" }
+    sequence(:slug) { |n| "network-#{n}" }
+    network_type { :generic }
+    affiliate_id { "aff_123" }
+    tracking_param { "sub_id" }
+    active { true }
+    postback_secret { "test_secret" }
+
+    trait :flipkart do
+      name { "Flipkart Affiliate" }
+      slug { "flipkart-test" }
+      network_type { :flipkart }
+      affiliate_id { "testaffid" }
+      tracking_param { "affExtParam1" }
+    end
+
+    trait :amazon do
+      name { "Amazon Associates" }
+      slug { "amazon-test" }
+      network_type { :amazon }
+      affiliate_id { "testtag-21" }
+      tracking_param { "ascsubtag" }
+    end
+  end
+
   factory :click do
     user
     store
     affiliate_url { "https://example.com/affiliate" }
+    destination_url { "https://example.com/affiliate" }
     clicked_at { Time.current }
     ip_address { "127.0.0.1" }
     user_agent { "RSpec Test Agent" }
+    status { :created }
   end
 
   factory :cashback_transaction do

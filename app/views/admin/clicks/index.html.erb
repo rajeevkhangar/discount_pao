@@ -2,13 +2,15 @@
 <h1 class="page-title mb-4">Click Tracking</h1>
 <div class="card table-card">
   <table class="table table-hover mb-0">
-    <thead class="table-light"><tr><th>ID</th><th>User</th><th>Store</th><th>Clicked At</th><th>IP</th><th></th></tr></thead>
+    <thead class="table-light"><tr><th>ID</th><th>Tracking</th><th>User</th><th>Store</th><th>Status</th><th>Clicked At</th><th>IP</th><th></th></tr></thead>
     <tbody>
       <% @clicks.each do |click| %>
         <tr>
           <td>#<%= click.id %></td>
+          <td><%= click.tracking_code %></td>
           <td><%= click.user.full_name %></td>
           <td><%= click.store.name %></td>
+          <td><span class="badge bg-secondary"><%= click.status %></span></td>
           <td><%= click.clicked_at&.strftime("%d %b %Y %H:%M") %></td>
           <td><%= click.ip_address %></td>
           <td><%= link_to "View", admin_click_path(click), class: "btn btn-sm btn-outline-primary" %></td>

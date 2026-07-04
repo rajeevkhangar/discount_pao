@@ -18,6 +18,7 @@ module Admin
       @store = Store.new
       authorize @store
       @categories = Category.ordered
+      @affiliate_networks = AffiliateNetwork.active.ordered
       @vendors = User.where(role: :vendor) if current_admin.admin?
     end
 
@@ -26,6 +27,7 @@ module Admin
       @store.vendor = current_admin if current_admin.vendor?
       authorize @store
       @categories = Category.ordered
+      @affiliate_networks = AffiliateNetwork.active.ordered
       @vendors = User.where(role: :vendor) if current_admin.admin?
 
       if @store.save
@@ -38,12 +40,14 @@ module Admin
     def edit
       authorize @store
       @categories = Category.ordered
+      @affiliate_networks = AffiliateNetwork.active.ordered
       @vendors = User.where(role: :vendor) if current_admin.admin?
     end
 
     def update
       authorize @store
       @categories = Category.ordered
+      @affiliate_networks = AffiliateNetwork.active.ordered
       @vendors = User.where(role: :vendor) if current_admin.admin?
 
       if @store.update(store_params)
@@ -67,7 +71,7 @@ module Admin
 
     def store_params
       permitted = %i[category_id name slug description logo_url website_url affiliate_url_template
-                     cashback_rate active featured position]
+                     cashback_rate active featured position affiliate_network_id]
       permitted << :vendor_id if current_admin.admin?
       params.require(:store).permit(permitted)
     end
