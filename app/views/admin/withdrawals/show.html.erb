@@ -1,0 +1,20 @@
+<% content_for :title, "Withdrawal ##{@withdrawal.id}" %>
+<h1 class="page-title mb-4">Withdrawal #<%= @withdrawal.id %></h1>
+<div class="card table-card p-4" style="max-width: 600px;">
+  <table class="table table-borderless">
+    <tr><td class="text-muted">User</td><td><%= @withdrawal.user.full_name %> (<%= @withdrawal.user.email %>)</td></tr>
+    <tr><td class="text-muted">Amount</td><td class="fw-bold fs-4">₹<%= @withdrawal.amount %></td></tr>
+    <tr><td class="text-muted">Method</td><td><%= @withdrawal.payment_method.humanize %></td></tr>
+    <tr><td class="text-muted">Status</td><td><span class="badge badge-<%= @withdrawal.status %>"><%= @withdrawal.status %></span></td></tr>
+    <tr><td class="text-muted">Payment Details</td><td><pre class="mb-0"><%= JSON.pretty_generate(@withdrawal.payment_details) %></pre></td></tr>
+    <tr><td class="text-muted">Requested</td><td><%= @withdrawal.created_at.strftime("%d %b %Y %H:%M") %></td></tr>
+    <% if @withdrawal.processed_at %><tr><td class="text-muted">Processed</td><td><%= @withdrawal.processed_at.strftime("%d %b %Y %H:%M") %></td></tr><% end %>
+  </table>
+  <% if @withdrawal.pending? %>
+    <div class="d-flex gap-2">
+      <%= button_to "Process Payment", process_withdrawal_admin_withdrawal_path(@withdrawal), method: :post, class: "btn btn-success" %>
+      <%= button_to "Reject", reject_admin_withdrawal_path(@withdrawal), method: :post, class: "btn btn-outline-danger" %>
+    </div>
+  <% end %>
+  <%= link_to "Back", admin_withdrawals_path, class: "btn btn-outline-secondary mt-3" %>
+</div>

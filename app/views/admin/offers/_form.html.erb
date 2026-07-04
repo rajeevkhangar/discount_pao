@@ -1,0 +1,24 @@
+<% content_for :title, @offer.new_record? ? "New Offer" : "Edit Offer" %>
+<h1 class="page-title mb-4"><%= @offer.new_record? ? "Add Offer" : "Edit Offer" %></h1>
+<div class="card table-card p-4" style="max-width: 700px;">
+  <%= form_with model: [:admin, @offer], local: true do |f| %>
+    <% if @offer.errors.any? %><div class="alert alert-danger"><%= @offer.errors.full_messages.join(", ") %></div><% end %>
+    <div class="mb-3"><%= f.label :store_id, "Store" %><%= f.collection_select :store_id, @stores, :id, :name, {}, class: "form-select" %></div>
+    <div class="mb-3"><%= f.label :title %><%= f.text_field :title, class: "form-control", required: true %></div>
+    <div class="mb-3"><%= f.label :description %><%= f.text_area :description, class: "form-control", rows: 2 %></div>
+    <div class="row g-3">
+      <div class="col-md-4"><%= f.label :offer_type %><%= f.select :offer_type, Offer.offer_types.keys, {}, class: "form-select" %></div>
+      <div class="col-md-4"><%= f.label :cashback_percentage, "Cashback %" %><%= f.number_field :cashback_percentage, class: "form-control", step: 0.1 %></div>
+      <div class="col-md-4"><%= f.label :coupon_code %><%= f.text_field :coupon_code, class: "form-control" %></div>
+    </div>
+    <div class="row g-3 mt-1">
+      <div class="col-md-6"><%= f.label :start_date %><%= f.datetime_local_field :start_date, class: "form-control" %></div>
+      <div class="col-md-6"><%= f.label :end_date %><%= f.datetime_local_field :end_date, class: "form-control" %></div>
+    </div>
+    <div class="row g-3 mt-1">
+      <div class="col-md-6"><div class="form-check mt-3"><%= f.check_box :active, class: "form-check-input" %><%= f.label :active %></div></div>
+      <div class="col-md-6"><div class="form-check mt-3"><%= f.check_box :featured, class: "form-check-input" %><%= f.label :featured %></div></div>
+    </div>
+    <div class="mt-4"><%= f.submit class: "btn btn-dp" %> <%= link_to "Cancel", admin_offers_path, class: "btn btn-outline-secondary ms-2" %></div>
+  <% end %>
+</div>

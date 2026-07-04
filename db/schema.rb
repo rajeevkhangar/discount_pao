@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_04_110001) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_04_120001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "app_settings", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "key", null: false
+    t.datetime "updated_at", null: false
+    t.text "value"
+    t.string "value_type", default: "string"
+    t.index ["key"], name: "index_app_settings_on_key", unique: true
+  end
 
   create_table "banners", force: :cascade do |t|
     t.boolean "active", default: true, null: false
@@ -108,11 +118,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_110001) do
     t.integer "position", default: 0
     t.string "slug", null: false
     t.datetime "updated_at", null: false
+    t.bigint "vendor_id"
     t.string "website_url"
     t.index ["active"], name: "index_stores_on_active"
     t.index ["category_id"], name: "index_stores_on_category_id"
     t.index ["featured"], name: "index_stores_on_featured"
     t.index ["slug"], name: "index_stores_on_slug", unique: true
+    t.index ["vendor_id"], name: "index_stores_on_vendor_id"
+  end
+
+  create_table "support_tickets", force: :cascade do |t|
+    t.text "admin_notes"
+    t.bigint "assigned_to_id"
+    t.datetime "created_at", null: false
+    t.text "description", null: false
+    t.integer "priority", default: 1, null: false
+    t.datetime "resolved_at"
+    t.integer "status", default: 0, null: false
+    t.string "subject", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["assigned_to_id"], name: "index_support_tickets_on_assigned_to_id"
+    t.index ["priority"], name: "index_support_tickets_on_priority"
+    t.index ["status"], name: "index_support_tickets_on_status"
+    t.index ["user_id"], name: "index_support_tickets_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -186,6 +215,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_110001) do
   add_foreign_key "clicks", "users"
   add_foreign_key "offers", "stores"
   add_foreign_key "stores", "categories"
+  add_foreign_key "stores", "users", column: "vendor_id"
+  add_foreign_key "support_tickets", "users"
+  add_foreign_key "support_tickets", "users", column: "assigned_to_id"
   add_foreign_key "users", "users", column: "referred_by_id"
   add_foreign_key "wallet_transactions", "users"
   add_foreign_key "wallet_transactions", "wallets"

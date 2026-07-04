@@ -1,0 +1,16 @@
+<% content_for :title, @banner.new_record? ? "New Banner" : "Edit Banner" %>
+<h1 class="page-title mb-4"><%= @banner.new_record? ? "Add Banner" : "Edit Banner" %></h1>
+<div class="card table-card p-4" style="max-width: 600px;">
+  <%= form_with model: [:admin, @banner], local: true do |f| %>
+    <% if @banner.errors.any? %><div class="alert alert-danger"><%= @banner.errors.full_messages.join(", ") %></div><% end %>
+    <div class="mb-3"><%= f.label :title %><%= f.text_field :title, class: "form-control", required: true %></div>
+    <div class="mb-3"><%= f.label :description %><%= f.text_area :description, class: "form-control", rows: 2 %></div>
+    <div class="mb-3"><%= f.label :badge_text %><%= f.text_field :badge_text, class: "form-control", placeholder: "HOT DEAL" %></div>
+    <div class="mb-3"><%= f.label :link_url %><%= f.text_field :link_url, class: "form-control", placeholder: "/stores" %></div>
+    <div class="row g-3">
+      <div class="col-md-4"><%= f.label :position %><%= f.number_field :position, class: "form-control" %></div>
+      <div class="col-md-4 d-flex align-items-end"><div class="form-check"><%= f.check_box :active, class: "form-check-input" %><%= f.label :active %></div></div>
+    </div>
+    <div class="mt-4"><%= f.submit class: "btn btn-dp" %> <%= link_to "Cancel", admin_banners_path, class: "btn btn-outline-secondary ms-2" %></div>
+  <% end %>
+</div>

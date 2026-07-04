@@ -1,0 +1,32 @@
+<% content_for :title, @user.full_name %>
+<h1 class="page-title mb-4"><%= @user.full_name %></h1>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card table-card p-4">
+      <h5>Profile</h5>
+      <table class="table table-borderless">
+        <tr><td class="text-muted">Email</td><td><%= @user.email %></td></tr>
+        <tr><td class="text-muted">Phone</td><td><%= @user.phone || "—" %></td></tr>
+        <tr><td class="text-muted">Referral Code</td><td><code><%= @user.referral_code %></code></td></tr>
+        <tr><td class="text-muted">Role</td><td><%= @user.role %></td></tr>
+        <tr><td class="text-muted">Status</td><td><%= @user.status %></td></tr>
+        <tr><td class="text-muted">Joined</td><td><%= @user.created_at.strftime("%d %b %Y %H:%M") %></td></tr>
+      </table>
+      <%= link_to "Edit", edit_admin_user_path(@user), class: "btn btn-dp" %>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card table-card p-4">
+      <h5>Wallet</h5>
+      <% w = @user.wallet %>
+      <div class="row g-2 text-center">
+        <div class="col-6"><div class="p-3 bg-light rounded"><small>Balance</small><div class="fw-bold fs-4 text-success">₹<%= w.balance %></div></div></div>
+        <div class="col-6"><div class="p-3 bg-light rounded"><small>Pending</small><div class="fw-bold fs-4">₹<%= w.pending_balance %></div></div></div>
+        <div class="col-6"><div class="p-3 bg-light rounded"><small>Earned</small><div class="fw-bold">₹<%= w.total_earned %></div></div></div>
+        <div class="col-6"><div class="p-3 bg-light rounded"><small>Withdrawn</small><div class="fw-bold">₹<%= w.total_withdrawn %></div></div></div>
+      </div>
+      <hr>
+      <p><strong>Clicks:</strong> <%= @user.clicks.count %> | <strong>Referrals:</strong> <%= @user.referrals.count %></p>
+    </div>
+  </div>
+</div>

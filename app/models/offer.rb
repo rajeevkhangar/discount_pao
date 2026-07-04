@@ -17,7 +17,11 @@ class Offer < ApplicationRecord
   }
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[title description coupon_code]
+    %w[title description coupon_code cashback_percentage offer_type active featured]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[store]
   end
 
   def currently_active?

@@ -230,6 +230,34 @@ admin = User.find_or_create_by!(email: "admin@discountpao.com") do |u|
   u.role = :admin
   u.referral_code = "ADMIN001"
 end
+admin.update!(role: :admin) unless admin.admin?
+
+employee = User.find_or_create_by!(email: "employee@discountpao.com") do |u|
+  u.password = "password123"
+  u.password_confirmation = "password123"
+  u.first_name = "Support"
+  u.last_name = "Agent"
+  u.role = :employee
+  u.referral_code = "EMP001"
+end
+
+vendor = User.find_or_create_by!(email: "vendor@discountpao.com") do |u|
+  u.password = "password123"
+  u.password_confirmation = "password123"
+  u.first_name = "Store"
+  u.last_name = "Partner"
+  u.role = :vendor
+  u.referral_code = "VEND001"
+end
+
+Store.limit(5).update_all(vendor_id: vendor.id)
+
+puts "Seeding app settings..."
+AppSetting.set("signup_bonus", 30, value_type: "integer", description: "Signup bonus amount in INR")
+AppSetting.set("referral_commission_rate", 10, value_type: "float", description: "Referral commission percentage")
+AppSetting.set("min_withdrawal_amount", 250, value_type: "integer", description: "Minimum withdrawal amount")
+AppSetting.set("platform_name", "Discount Pao", description: "Platform display name")
+AppSetting.set("default_cashback_rate", 5, value_type: "float", description: "Default cashback rate for new stores")
 
 demo = User.find_or_create_by!(email: "demo@discountpao.com") do |u|
   u.password = "password123"
@@ -245,6 +273,8 @@ puts "Seeded #{Category.count} categories"
 puts "Seeded #{Store.count} stores"
 puts "Seeded #{Offer.count} offers (#{Offer.where.not(coupon_code: [nil, '']).count} with coupon codes)"
 puts "Seeded #{Banner.count} banners"
-puts "Admin: admin@discountpao.com / password123"
-puts "Demo:  demo@discountpao.com / password123 (₹30 signup bonus)"
+puts "Admin:    admin@discountpao.com / password123"
+puts "Employee: employee@discountpao.com / password123"
+puts "Vendor:   vendor@discountpao.com / password123"
+puts "Demo:     demo@discountpao.com / password123 (₹30 signup bonus)"
 puts "=" * 60

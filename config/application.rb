@@ -18,6 +18,10 @@ module DiscountPao
   class Application < Rails::Application
     config.load_defaults 8.0
     config.autoload_lib(ignore: %w[assets tasks])
-    config.api_only = true
+    config.api_only = false
+
+    config.session_store :cookie_store, key: "_discount_pao_session"
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use ActionDispatch::Session::CookieStore, config.session_options
   end
 end

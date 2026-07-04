@@ -1,6 +1,42 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
+  namespace :admin do
+    get "login", to: "sessions#new"
+    post "login", to: "sessions#create"
+    delete "logout", to: "sessions#destroy"
+
+    root "dashboard#index"
+
+    resources :reports, only: [:index]
+    resources :categories
+    resources :stores
+    resources :offers
+    resources :banners
+    resources :clicks, only: %i[index show]
+    resources :users, only: %i[index show edit update]
+    resources :referrals, only: %i[index show]
+    resources :support_tickets
+
+    resource :settings, only: %i[index update]
+    get "commissions", to: "commissions#index"
+    patch "commissions", to: "commissions#update"
+
+    resources :withdrawals, only: %i[index show] do
+      member do
+        post :process_withdrawal
+        post :reject
+      end
+    end
+
+    resources :cashback_transactions, only: %i[index show] do
+      member do
+        post :confirm
+        post :reject
+      end
+    end
+  end
+
   namespace :api do
     namespace :v1 do
       post "auth/register", to: "auth#register"

@@ -13,6 +13,14 @@ class Withdrawal < ApplicationRecord
 
   scope :recent, -> { order(created_at: :desc) }
 
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[status amount payment_method]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[user]
+  end
+
   def process!
     return false unless pending?
 

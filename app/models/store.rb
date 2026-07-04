@@ -5,6 +5,7 @@ class Store < ApplicationRecord
   friendly_id :name, use: :slugged
 
   belongs_to :category
+  belongs_to :vendor, class_name: "User", optional: true
   has_many :offers, dependent: :destroy
   has_many :clicks, dependent: :destroy
   has_many :cashback_transactions, dependent: :destroy
@@ -18,7 +19,11 @@ class Store < ApplicationRecord
   scope :ordered, -> { order(position: :asc, name: :asc) }
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[name description slug]
+    %w[name description slug cashback_rate active featured category_id vendor_id]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[category vendor]
   end
 
   def generate_affiliate_url(user_id:, click_id: nil)

@@ -1,0 +1,81 @@
+<nav class="admin-sidebar d-flex flex-column">
+  <div class="brand">Discount <span>Pao</span></div>
+  <div class="nav flex-column flex-grow-1 py-2">
+    <% if can_access_module?(:dashboard) %>
+      <%= link_to admin_root_path, class: "nav-link #{'active' if controller_name == 'dashboard'}" do %>
+        <i class="bi bi-speedometer2"></i> Dashboard
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:reports) %>
+      <%= link_to admin_reports_path, class: "nav-link #{'active' if controller_name == 'reports'}" do %>
+        <i class="bi bi-bar-chart-line"></i> Reports
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:stores) %>
+      <%= link_to admin_stores_path, class: "nav-link #{'active' if controller_name == 'stores'}" do %>
+        <i class="bi bi-shop"></i> Stores
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:categories) %>
+      <%= link_to admin_categories_path, class: "nav-link #{'active' if controller_name == 'categories'}" do %>
+        <i class="bi bi-grid"></i> Categories
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:offers) %>
+      <%= link_to admin_offers_path, class: "nav-link #{'active' if controller_name == 'offers'}" do %>
+        <i class="bi bi-tag"></i> Offers & Coupons
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:banners) %>
+      <%= link_to admin_banners_path, class: "nav-link #{'active' if controller_name == 'banners'}" do %>
+        <i class="bi bi-image"></i> Banners
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:clicks) %>
+      <%= link_to admin_clicks_path, class: "nav-link #{'active' if controller_name == 'clicks'}" do %>
+        <i class="bi bi-cursor"></i> Click Tracking
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:users) %>
+      <%= link_to admin_users_path, class: "nav-link #{'active' if controller_name == 'users'}" do %>
+        <i class="bi bi-people"></i> Users
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:referrals) %>
+      <%= link_to admin_referrals_path, class: "nav-link #{'active' if controller_name == 'referrals'}" do %>
+        <i class="bi bi-share"></i> Referrals
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:cashback_transactions) %>
+      <%= link_to admin_cashback_transactions_path, class: "nav-link #{'active' if controller_name == 'cashback_transactions'}" do %>
+        <i class="bi bi-cash-coin"></i> Cashbacks
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:withdrawals) %>
+      <%= link_to admin_withdrawals_path, class: "nav-link #{'active' if controller_name == 'withdrawals'}" do %>
+        <i class="bi bi-wallet2"></i> Withdrawals
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:support_tickets) %>
+      <%= link_to admin_support_tickets_path, class: "nav-link #{'active' if controller_name == 'support_tickets'}" do %>
+        <i class="bi bi-headset"></i> Support Tickets
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:commissions) %>
+      <%= link_to admin_commissions_path, class: "nav-link #{'active' if controller_name == 'commissions'}" do %>
+        <i class="bi bi-percent"></i> Commissions
+      <% end %>
+    <% end %>
+    <% if can_access_module?(:app_settings) %>
+      <%= link_to admin_settings_path, class: "nav-link #{'active' if controller_name == 'settings'}" do %>
+        <i class="bi bi-gear"></i> Settings
+      <% end %>
+    <% end %>
+  </div>
+  <div class="p-3 border-top border-secondary">
+    <small class="text-white-50 d-block mb-2 px-1"><%= current_admin&.full_name %> (<%= current_admin&.role %>)</small>
+    <%= button_to admin_logout_path, method: :delete, class: "btn btn-outline-light btn-sm w-100" do %>
+      <i class="bi bi-box-arrow-left"></i> Logout
+    <% end %>
+  </div>
+</nav>

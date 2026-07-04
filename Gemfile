@@ -21,6 +21,9 @@ gem "ransack"
 # Slugs
 gem "friendly_id", "~> 5.5"
 
+# Authorization
+gem "pundit", "~> 2.3"
+
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "rspec-rails", "~> 7.0"

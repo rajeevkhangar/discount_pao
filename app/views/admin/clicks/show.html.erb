@@ -1,0 +1,10 @@
+<% content_for :title, "Click Details" %>
+<h1 class="page-title mb-4">Click #<%= @click.id %></h1>
+<div class="card table-card p-4">
+  <p><strong>User:</strong> <%= @click.user.full_name %> (<%= @click.user.email %>)</p>
+  <p><strong>Store:</strong> <%= @click.store.name %></p>
+  <p><strong>Clicked At:</strong> <%= @click.clicked_at %></p>
+  <p><strong>Affiliate URL:</strong> <%= @click.affiliate_url %></p>
+  <p><strong>IP:</strong> <%= @click.ip_address %></p>
+  <p><strong>User Agent:</strong> <%= @click.user_agent %></p>
+</div>

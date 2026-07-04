@@ -1,0 +1,10 @@
+<% content_for :title, "New Support Ticket" %>
+<h1 class="page-title mb-4">New Support Ticket</h1>
+<%= form_with model: [:admin, @ticket], class: "card table-card p-4" do |f| %>
+  <div class="mb-3"><%= f.label :user_id, "Customer" %><%= f.collection_select :user_id, @users, :id, :email, {}, class: "form-select" %></div>
+  <div class="mb-3"><%= f.label :subject %><%= f.text_field :subject, class: "form-control" %></div>
+  <div class="mb-3"><%= f.label :description %><%= f.text_area :description, class: "form-control", rows: 4 %></div>
+  <div class="mb-3"><%= f.label :priority %><%= f.select :priority, SupportTicket.priorities.keys, {}, class: "form-select" %></div>
+  <div class="mb-3"><%= f.label :assigned_to_id, "Assign To" %><%= f.collection_select :assigned_to_id, @assignees, :id, :full_name, { include_blank: "Unassigned" }, class: "form-select" %></div>
+  <%= f.submit "Create Ticket", class: "btn btn-dp" %>
+<% end %>

@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 class User < ApplicationRecord
+  include Roleable
+
   has_secure_password
 
   enum :status, { active: 0, suspended: 1, pending: 2 }
-  enum :role, { user: 0, admin: 1 }
 
   belongs_to :referrer, class_name: "User", foreign_key: :referred_by_id, optional: true
   has_many :referrals, class_name: "User", foreign_key: :referred_by_id, dependent: :nullify
@@ -13,6 +14,9 @@ class User < ApplicationRecord
   has_many :cashback_transactions, dependent: :destroy
   has_many :wallet_transactions, dependent: :destroy
   has_many :withdrawals, dependent: :destroy
+  has_many :support_tickets, dependent: :destroy
+  has_many :assigned_tickets, class_name: "SupportTicket", foreign_key: :assigned_to_id, dependent: :nullify
+  has_many :vendor_stores, class_name: "Store", foreign_key: :vendor_id, dependent: :nullify
 
   validates :email, presence: true, uniqueness: { case_sensitive: false },
                     format: { with: URI::MailTo::EMAIL_REGEXP }
@@ -26,6 +30,14 @@ class User < ApplicationRecord
 
   def full_name
     "#{first_name} #{last_name}".strip
+  end
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[email first_name last_name status role referral_code]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[referrer referrals wallet vendor_stores]
   end
 
   private

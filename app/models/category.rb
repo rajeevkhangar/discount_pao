@@ -11,4 +11,12 @@ class Category < ApplicationRecord
 
   scope :active, -> { where(active: true) }
   scope :ordered, -> { order(position: :asc, name: :asc) }
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[name description slug active position]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[stores]
+  end
 end

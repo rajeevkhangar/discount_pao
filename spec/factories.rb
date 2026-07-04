@@ -9,7 +9,19 @@ FactoryBot.define do
     last_name { Faker::Name.last_name }
     phone { Faker::PhoneNumber.phone_number }
     status { :active }
-    role { :user }
+    role { :customer }
+
+    trait :customer do
+      role { :customer }
+    end
+
+    trait :employee do
+      role { :employee }
+    end
+
+    trait :vendor do
+      role { :vendor }
+    end
 
     trait :admin do
       role { :admin }
@@ -46,6 +58,10 @@ FactoryBot.define do
     active { true }
     featured { false }
     position { 1 }
+
+    trait :with_vendor do
+      association :vendor, factory: %i[user vendor]
+    end
   end
 
   factory :offer do
@@ -101,5 +117,19 @@ FactoryBot.define do
     link_url { "/stores" }
     position { 1 }
     active { true }
+  end
+
+  factory :support_ticket do
+    user
+    subject { "Payment issue" }
+    description { "I have not received my cashback" }
+    status { :open }
+    priority { :medium }
+  end
+
+  factory :app_setting do
+    sequence(:key) { |n| "setting_#{n}" }
+    value { "test" }
+    value_type { "string" }
   end
 end

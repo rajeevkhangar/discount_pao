@@ -1,0 +1,133 @@
+<% content_for :title, "Dashboard" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="page-title">Dashboard</h1>
+  <span class="text-muted"><%= Time.current.strftime("%B %d, %Y") %></span>
+</div>
+
+<div class="row g-3 mb-4">
+  <% [
+    { icon: "bi-people", color: "#e94560", label: "Total Users", value: @stats[:users] },
+    { icon: "bi-shop", color: "#3b82f6", label: "Stores", value: @stats[:stores] },
+    { icon: "bi-tag", color: "#8b5cf6", label: "Offers", value: @stats[:offers] },
+    { icon: "bi-cursor", color: "#f59e0b", label: "Clicks Today", value: @stats[:clicks_today] },
+    { icon: "bi-hourglass-split", color: "#f59e0b", label: "Pending Cashbacks", value: @stats[:pending_cashbacks] },
+    { icon: "bi-wallet2", color: "#ef4444", label: "Pending Withdrawals", value: @stats[:pending_withdrawals] },
+    { icon: "bi-cash-stack", color: "#22c55e", label: "Cashback Paid", value: "₹#{@stats[:total_cashback_paid]}" },
+    { icon: "bi-bank", color: "#06b6d4", label: "Total Withdrawn", value: "₹#{@stats[:total_withdrawn]}" }
+  ].each do |stat| %>
+    <div class="col-md-3 col-sm-6">
+      <div class="card stat-card p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="stat-icon" style="background: <%= stat[:color] %>20; color: <%= stat[:color] %>">
+            <i class="bi <%= stat[:icon] %>"></i>
+          </div>
+          <div>
+            <div class="text-muted" style="font-size: 13px;"><%= stat[:label] %></div>
+            <div class="fw-bold fs-5"><%= stat[:value] %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card table-card">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Pending Cashbacks</h5>
+        <%= link_to "View All", admin_cashback_transactions_path, class: "btn btn-sm btn-dp" %>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light"><tr><th>User</th><th>Store</th><th>Amount</th><th></th></tr></thead>
+          <tbody>
+            <% @pending_cashbacks.each do |tx| %>
+              <tr>
+                <td><%= tx.user.full_name %></td>
+                <td><%= tx.store.name %></td>
+                <td class="fw-bold text-success">₹<%= tx.cashback_amount %></td>
+                <td>
+                  <%= button_to "Confirm", confirm_admin_cashback_transaction_path(tx), method: :post, class: "btn btn-sm btn-success" %>
+                </td>
+              </tr>
+            <% end %>
+            <% if @pending_cashbacks.empty? %>
+              <tr><td colspan="4" class="text-center text-muted py-3">No pending cashbacks</td></tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card table-card">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Pending Withdrawals</h5>
+        <%= link_to "View All", admin_withdrawals_path, class: "btn btn-sm btn-dp" %>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light"><tr><th>User</th><th>Amount</th><th>Method</th><th></th></tr></thead>
+          <tbody>
+            <% @pending_withdrawals.each do |w| %>
+              <tr>
+                <td><%= w.user.full_name %></td>
+                <td class="fw-bold">₹<%= w.amount %></td>
+                <td><%= w.payment_method.humanize %></td>
+                <td>
+                  <%= button_to "Pay", process_withdrawal_admin_withdrawal_path(w), method: :post, class: "btn btn-sm btn-success" %>
+                </td>
+              </tr>
+            <% end %>
+            <% if @pending_withdrawals.empty? %>
+              <tr><td colspan="4" class="text-center text-muted py-3">No pending withdrawals</td></tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card table-card">
+      <div class="card-header bg-white"><h5 class="mb-0">Recent Users</h5></div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead>
+          <tbody>
+            <% @recent_users.each do |u| %>
+              <tr>
+                <td><%= link_to u.full_name, admin_user_path(u) %></td>
+                <td><%= u.email %></td>
+                <td><%= u.created_at.strftime("%d %b %Y") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card table-card">
+      <div class="card-header bg-white"><h5 class="mb-0">Top Cashback Stores</h5></div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light"><tr><th>Store</th><th>Rate</th><th>Status</th></tr></thead>
+          <tbody>
+            <% @top_stores.each do |s| %>
+              <tr>
+                <td><%= link_to s.name, admin_store_path(s) %></td>
+                <td><span class="badge bg-success"><%= s.cashback_rate %>%</span></td>
+                <td><%= s.active? ? "Active" : "Inactive" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

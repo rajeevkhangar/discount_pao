@@ -12,6 +12,14 @@ class CashbackTransaction < ApplicationRecord
 
   scope :recent, -> { order(created_at: :desc) }
 
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[status cashback_amount order_amount external_order_id]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[user store]
+  end
+
   def confirm!
     return false unless pending?
 
