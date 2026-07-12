@@ -6,6 +6,7 @@ class Click < ApplicationRecord
   belongs_to :user
   belongs_to :store
   belongs_to :offer, optional: true
+  belongs_to :product, optional: true
   belongs_to :affiliate_network, optional: true
   has_one :cashback_transaction, dependent: :nullify
   has_many :affiliate_conversions, dependent: :destroy

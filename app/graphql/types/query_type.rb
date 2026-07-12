@@ -13,9 +13,19 @@ module Types
     field :store, Types::StoreType, null: true do
       argument :slug, String, required: true
     end
+    field :products, [Types::ProductType], null: false do
+      argument :featured, Boolean, required: false
+      argument :category_id, ID, required: false
+    end
+    field :product, Types::ProductType, null: true do
+      argument :slug, String, required: true
+    end
     field :banners, [Types::BannerType], null: false
     field :deals, Types::DealsType, null: false
     field :search, [Types::StoreType], null: false do
+      argument :query, String, required: true
+    end
+    field :search_results, Types::SearchResultsType, null: false do
       argument :query, String, required: true
     end
     field :me, Types::UserType, null: true
@@ -64,6 +74,17 @@ module Types
       Store.friendly.find(slug)
     end
 
+    def products(featured: nil, category_id: nil)
+      scope = Product.active.ordered.includes(:category, product_offers: :store)
+      scope = scope.featured if featured
+      scope = scope.where(category_id: category_id) if category_id
+      scope
+    end
+
+    def product(slug:)
+      Product.friendly.find(slug)
+    end
+
     def banners
       Banner.active.ordered
     end
@@ -72,12 +93,21 @@ module Types
       {
         top_coupons: Offer.active.where.not(coupon_code: [nil, ""]).includes(:store).limit(12),
         featured_deals: Offer.active.featured.includes(:store).limit(12),
-        top_cashback_stores: Store.active.order(cashback_rate: :desc).limit(12)
+        top_cashback_stores: Store.active.order(cashback_rate: :desc).limit(12),
+        featured_products: Product.active.featured.includes(:category, product_offers: :store).ordered.limit(12)
       }
     end
 
     def search(query:)
       Store.active.ransack(name_or_description_cont: query).result.limit(20)
+    end
+
+    def search_results(query:)
+      {
+        stores: Store.active.ransack(name_or_description_cont: query).result.limit(20),
+        products: Product.active.ransack(name_or_brand_or_description_cont: query).result.limit(20),
+        offers: Offer.active.current.ransack(title_or_description_cont: query).result.includes(:store).limit(20)
+      }
     end
 
     def me

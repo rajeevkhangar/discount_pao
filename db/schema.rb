@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_04_130001) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_12_173000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -121,6 +121,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_130001) do
     t.string "destination_url"
     t.string "ip_address"
     t.bigint "offer_id"
+    t.bigint "product_id"
     t.datetime "redirected_at"
     t.integer "status", default: 0, null: false
     t.bigint "store_id", null: false
@@ -131,6 +132,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_130001) do
     t.index ["affiliate_network_id"], name: "index_clicks_on_affiliate_network_id"
     t.index ["clicked_at"], name: "index_clicks_on_clicked_at"
     t.index ["offer_id"], name: "index_clicks_on_offer_id"
+    t.index ["product_id"], name: "index_clicks_on_product_id"
     t.index ["status"], name: "index_clicks_on_status"
     t.index ["store_id"], name: "index_clicks_on_store_id"
     t.index ["tracking_code"], name: "index_clicks_on_tracking_code", unique: true
@@ -154,6 +156,54 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_130001) do
     t.index ["featured"], name: "index_offers_on_featured"
     t.index ["offer_type"], name: "index_offers_on_offer_type"
     t.index ["store_id"], name: "index_offers_on_store_id"
+  end
+
+  create_table "product_offers", force: :cascade do |t|
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.boolean "in_stock", default: true, null: false
+    t.decimal "original_price", precision: 10, scale: 2
+    t.integer "position", default: 0
+    t.decimal "price", precision: 10, scale: 2, null: false
+    t.datetime "price_updated_at"
+    t.bigint "product_id", null: false
+    t.string "product_url"
+    t.bigint "store_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_product_offers_on_active"
+    t.index ["product_id", "store_id"], name: "index_product_offers_on_product_id_and_store_id", unique: true
+    t.index ["product_id"], name: "index_product_offers_on_product_id"
+    t.index ["store_id"], name: "index_product_offers_on_store_id"
+  end
+
+  create_table "products", force: :cascade do |t|
+    t.boolean "active", default: true, null: false
+    t.string "brand"
+    t.bigint "category_id", null: false
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.boolean "featured", default: false, null: false
+    t.jsonb "features", default: {}
+    t.string "image_url"
+    t.jsonb "images", default: []
+    t.string "name", null: false
+    t.integer "position", default: 0
+    t.string "product_group_key"
+    t.string "product_type"
+    t.string "sku", null: false
+    t.string "slug", null: false
+    t.jsonb "specifications", default: {}
+    t.string "subcategory"
+    t.datetime "updated_at", null: false
+    t.string "variant_label"
+    t.string "variant_value"
+    t.index ["active"], name: "index_products_on_active"
+    t.index ["brand"], name: "index_products_on_brand"
+    t.index ["category_id"], name: "index_products_on_category_id"
+    t.index ["featured"], name: "index_products_on_featured"
+    t.index ["product_group_key"], name: "index_products_on_product_group_key"
+    t.index ["sku"], name: "index_products_on_sku", unique: true
+    t.index ["slug"], name: "index_products_on_slug", unique: true
   end
 
   create_table "stores", force: :cascade do |t|
@@ -270,9 +320,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_04_130001) do
   add_foreign_key "cashback_transactions", "users"
   add_foreign_key "clicks", "affiliate_networks"
   add_foreign_key "clicks", "offers"
+  add_foreign_key "clicks", "products"
   add_foreign_key "clicks", "stores"
   add_foreign_key "clicks", "users"
   add_foreign_key "offers", "stores"
+  add_foreign_key "product_offers", "products"
+  add_foreign_key "product_offers", "stores"
+  add_foreign_key "products", "categories"
   add_foreign_key "stores", "affiliate_networks"
   add_foreign_key "stores", "categories"
   add_foreign_key "stores", "users", column: "vendor_id"

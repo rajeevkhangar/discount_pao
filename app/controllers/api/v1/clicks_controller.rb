@@ -8,12 +8,15 @@ module Api
       def create
         store = Store.find(params[:store_id])
         offer = Offer.find(params[:offer_id]) if params[:offer_id].present?
+        product = Product.find(params[:product_id]) if params[:product_id].present?
 
         click = ClickTrackingService.track!(
           user: current_user,
           store: store,
           offer: offer,
-          request: request
+          product: product,
+          request: request,
+          destination_path: params[:destination_path]
         )
 
         render json: click, serializer: ClickSerializer, status: :created

@@ -14,6 +14,10 @@ namespace :seo do
           description: "Browse 1500+ cashback stores in India." },
         { path: "/deals", title: "Today's Deals & Coupon Codes | Discount Pao",
           description: "Latest coupon codes and highest cashback deals." },
+        { path: "/products", title: "Product Price Comparison & Cashback | Discount Pao",
+          description: "Compare product prices across top retailers and earn cashback." },
+        { path: "/categories", title: "All Categories | Discount Pao",
+          description: "Browse cashback stores and product deals by category." },
         { path: "/register", title: "Sign Up & Get ₹30 Bonus | Discount Pao",
           description: "Create a free account and start earning cashback." }
       ],
@@ -31,10 +35,18 @@ namespace :seo do
           title: "#{c.name} Cashback Stores | Discount Pao",
           description: c.description.presence || "Shop #{c.name} and earn cashback."
         }
+      },
+      products: Product.active.ordered.map { |p|
+        {
+          path: "/products/#{p.slug}",
+          title: "#{p.name} — Best Price & Cashback | Discount Pao",
+          description: p.description.presence || "Compare prices for #{p.name} across top retailers and earn cashback.",
+          keywords: "#{p.brand&.downcase} #{p.product_type&.downcase}, #{p.name.downcase}, product cashback india"
+        }
       }
     }
 
     File.write(output_path, JSON.pretty_generate(data))
-    puts "Exported SEO data for #{data[:stores].size} stores, #{data[:categories].size} categories → #{output_path}"
+    puts "Exported SEO data for #{data[:stores].size} stores, #{data[:categories].size} categories, #{data[:products].size} products → #{output_path}"
   end
 end

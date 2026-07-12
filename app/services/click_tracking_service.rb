@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ClickTrackingService
-  def self.track!(user:, store:, offer: nil, request: nil, destination_path: nil)
+  def self.track!(user:, store:, offer: nil, product: nil, request: nil, destination_path: nil)
     network = store.resolved_affiliate_network
     tracking_code = nil
 
@@ -9,6 +9,7 @@ class ClickTrackingService
       user: user,
       store: store,
       offer: offer,
+      product: product,
       affiliate_network: network,
       ip_address: request&.remote_ip,
       user_agent: request&.user_agent,

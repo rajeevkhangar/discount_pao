@@ -63,6 +63,7 @@ Rails.application.routes.draw do
 
       resources :categories, only: [:index, :show]
       resources :stores, only: [:index, :show]
+      resources :products, only: [:index, :show]
       resources :offers, only: [:index, :show]
 
       resources :clicks, only: [:index, :create] do

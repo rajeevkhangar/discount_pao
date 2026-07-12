@@ -260,6 +260,237 @@ BANNERS.each do |banner|
   end
 end
 
+PRODUCT_CATALOG = [
+  {
+    name: "Dettol Original Germ Protection Bathing Soap Bar | For All Skin Types",
+    sku: "DP-Skin-Care-000513",
+    group: "dettol-original-soap",
+    brand: "Dettol",
+    subcategory: "Bath & Body",
+    category: "Beauty & Grooming",
+    product_type: "Soap",
+    variant_label: "Size",
+    variant_value: "75 gm",
+    featured: true,
+    position: 1,
+    description: "Dettol Original Germ Protection Bathing Soap provides trusted germ protection for the whole family.",
+    features: {
+      "Seller" => "Amazon",
+      "Brand" => "Dettol",
+      "Features" => "Germ Protection",
+      "Type" => "Soap",
+      "Size" => "75 gm",
+      "Material" => "Bar",
+      "Gender" => "Men|Women"
+    },
+    specifications: {
+      "Basic Product Information" => {
+        "Brand" => "Dettol",
+        "Product Type" => "Soap",
+        "Size" => "75 gm",
+        "Pack of" => "5",
+        "Ideal For" => "Women & Men"
+      },
+      "Composition & Formulation" => {
+        "Formulation" => "Bar"
+      },
+      "Skin Compatibility & Concerns" => {
+        "Skin Type" => "All Skin Types",
+        "Dermatologically Tested" => "No",
+        "Hydration Level" => "Moisturizing"
+      },
+      "Benefits & Usage" => {
+        "Benefits" => "Germ Protection",
+        "Application Area" => "Body",
+        "Usage Time" => "Day & Night",
+        "Usage Area" => "Body"
+      },
+      "Packaging & Shelf Life" => {
+        "Maximum Shelf Life" => "24 Months",
+        "Package Type" => "Bar"
+      }
+    },
+    offers: [
+      { store: "Amazon", price: 182, original_price: nil },
+      { store: "Flipkart", price: 178, original_price: 199 },
+      { store: "Nykaa", price: 189, original_price: 210 }
+    ]
+  },
+  {
+    name: "Dettol Original Germ Protection Bathing Soap Bar | For All Skin Types",
+    sku: "DP-Skin-Care-000514",
+    group: "dettol-original-soap",
+    brand: "Dettol",
+    subcategory: "Bath & Body",
+    category: "Beauty & Grooming",
+    product_type: "Soap",
+    variant_label: "Size",
+    variant_value: "125 gm",
+    featured: false,
+    position: 2,
+    description: "Dettol Original Germ Protection Bathing Soap — larger 125 gm bar for longer-lasting protection.",
+    features: {
+      "Brand" => "Dettol",
+      "Features" => "Germ Protection",
+      "Type" => "Soap",
+      "Size" => "125 gm",
+      "Material" => "Bar"
+    },
+    specifications: {
+      "Basic Product Information" => {
+        "Brand" => "Dettol",
+        "Product Type" => "Soap",
+        "Size" => "125 gm",
+        "Ideal For" => "Women & Men"
+      }
+    },
+    offers: [
+      { store: "Amazon", price: 95, original_price: 110 },
+      { store: "Flipkart", price: 92, original_price: 110 }
+    ]
+  },
+  {
+    name: "Lifebuoy Germ Guard + Bathing Soap",
+    sku: "DP-Skin-Care-000601",
+    group: "lifebuoy-germ-guard",
+    brand: "Lifebuoy",
+    subcategory: "Bath & Body",
+    category: "Beauty & Grooming",
+    product_type: "Soap",
+    variant_label: "Size",
+    variant_value: "100 gm x 4",
+    featured: true,
+    position: 3,
+    description: "Lifebuoy Germ Guard+ bathing soap with advanced germ protection formula.",
+    features: { "Brand" => "Lifebuoy", "Features" => "Germ Protection", "Type" => "Soap", "Size" => "100 gm x 4" },
+    specifications: {
+      "Basic Product Information" => { "Brand" => "Lifebuoy", "Product Type" => "Soap", "Pack of" => "4" }
+    },
+    offers: [
+      { store: "Amazon", price: 230, original_price: nil },
+      { store: "Flipkart", price: 219, original_price: 250 }
+    ]
+  },
+  {
+    name: "Savlon Moisturizing Glycerin Soap Bar with Germ Protection",
+    sku: "DP-Skin-Care-000602",
+    group: "savlon-glycerin-soap",
+    brand: "Savlon",
+    subcategory: "Bath & Body",
+    category: "Beauty & Grooming",
+    product_type: "Soap",
+    variant_label: "Size",
+    variant_value: "125 gm x 3",
+    featured: false,
+    position: 4,
+    description: "Savlon moisturizing glycerin soap with germ protection and skin-friendly formula.",
+    features: { "Brand" => "Savlon", "Features" => "Germ Protection, Moisturizing", "Type" => "Soap" },
+    specifications: {
+      "Basic Product Information" => { "Brand" => "Savlon", "Product Type" => "Soap", "Pack of" => "3" }
+    },
+    offers: [
+      { store: "Amazon", price: 164, original_price: 250 },
+      { store: "Nykaa", price: 170, original_price: 250 }
+    ]
+  },
+  {
+    name: "Pears Moisturising Bathing Bar Soap with Glycerine",
+    sku: "DP-Skin-Care-000603",
+    group: "pears-glycerine-soap",
+    brand: "Pears",
+    subcategory: "Bath & Body",
+    category: "Beauty & Grooming",
+    product_type: "Soap",
+    variant_label: "Size",
+    variant_value: "125 gm x 3",
+    featured: false,
+    position: 5,
+    description: "Pears moisturizing bathing bar with pure glycerine for soft, glowing skin.",
+    features: { "Brand" => "Pears", "Features" => "Moisturizing", "Type" => "Soap" },
+    specifications: {
+      "Basic Product Information" => { "Brand" => "Pears", "Product Type" => "Soap", "Pack of" => "3" }
+    },
+    offers: [
+      { store: "Amazon", price: 162, original_price: 215 },
+      { store: "Flipkart", price: 158, original_price: 215 }
+    ]
+  },
+  {
+    name: "Dettol Icy Cool Bathing Soap Bar With 2x Menthol",
+    sku: "DP-Skin-Care-000701",
+    group: "dettol-icy-cool",
+    brand: "Dettol",
+    subcategory: "Bath & Body",
+    category: "Beauty & Grooming",
+    product_type: "Soap",
+    variant_label: "Size",
+    variant_value: "Pack of 4",
+    featured: false,
+    position: 6,
+    description: "Dettol Icy Cool bathing soap with 2x menthol for a refreshing shower experience.",
+    features: { "Brand" => "Dettol", "Features" => "Cooling, Germ Protection", "Type" => "Soap" },
+    specifications: {
+      "Basic Product Information" => { "Brand" => "Dettol", "Product Type" => "Soap", "Pack of" => "4" }
+    },
+    offers: [
+      { store: "Amazon", price: 131, original_price: 149 },
+      { store: "Flipkart", price: 128, original_price: 149 }
+    ]
+  }
+].freeze
+
+puts "Seeding products & product offers..."
+PRODUCT_CATALOG.each do |data|
+  category = Category.find_by!(name: data[:category])
+
+  product = Product.find_or_create_by!(sku: data[:sku]) do |p|
+    p.name = data[:name]
+    p.product_group_key = data[:group]
+    p.brand = data[:brand]
+    p.subcategory = data[:subcategory]
+    p.category = category
+    p.product_type = data[:product_type]
+    p.variant_label = data[:variant_label]
+    p.variant_value = data[:variant_value]
+    p.description = data[:description]
+    p.features = data[:features]
+    p.specifications = data[:specifications]
+    p.featured = data[:featured]
+    p.position = data[:position]
+    p.active = true
+  end
+
+  product.update!(
+    name: data[:name],
+    product_group_key: data[:group],
+    brand: data[:brand],
+    subcategory: data[:subcategory],
+    category: category,
+    description: data[:description],
+    features: data[:features],
+    specifications: data[:specifications],
+    featured: data[:featured],
+    position: data[:position]
+  )
+
+  data[:offers].each_with_index do |offer_data, index|
+    store = Store.find_by!(name: offer_data[:store])
+    ProductOffer.find_or_create_by!(product: product, store: store) do |po|
+      po.price = offer_data[:price]
+      po.original_price = offer_data[:original_price]
+      po.product_url = store.website_url
+      po.in_stock = true
+      po.active = true
+      po.position = index + 1
+      po.price_updated_at = Time.current
+    end.update!(
+      price: offer_data[:price],
+      original_price: offer_data[:original_price],
+      price_updated_at: Time.current
+    )
+  end
+end
+
 admin = User.find_or_create_by!(email: "admin@discountpao.com") do |u|
   u.password = "password123"
   u.password_confirmation = "password123"
@@ -310,6 +541,7 @@ puts "=" * 60
 puts "Seeded #{Category.count} categories"
 puts "Seeded #{Store.count} stores"
 puts "Seeded #{Offer.count} offers (#{Offer.where.not(coupon_code: [nil, '']).count} with coupon codes)"
+puts "Seeded #{Product.count} products (#{ProductOffer.count} product offers)"
 puts "Seeded #{Banner.count} banners"
 puts "Admin:    admin@discountpao.com / password123"
 puts "Employee: employee@discountpao.com / password123"
